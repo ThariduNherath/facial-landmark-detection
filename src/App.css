@@ -1,0 +1,41 @@
+.App {
+  text-align: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  color: white;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #00ff99;
+  text-shadow: 0 0 10px #00ff99, 0 0 20px #00ff99;
+}
+
+.video-container {
+  position: relative;
+  width: 640px; /* keep exact video width */
+  height: 480px; /* keep exact video height */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 255, 180, 0.3);
+}
+
+.fps-display {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(0,0,0,0.6);
+  color: #00ff99;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-family: monospace;
+  box-shadow: 0 0 10px rgba(0,255,150,0.5);
+  z-index: 3;
+}
