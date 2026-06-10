@@ -1,68 +1,97 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+﻿# Facial Landmark Detection
 
-## Available Scripts
+A React web app that uses TensorFlow.js and the Face Landmarks Detection model to detect facial landmarks from the webcam and draw overlays on a live video feed.
 
-In the project directory, you can run:
+## Project Overview
 
-### `yarn start`
+- Uses `react-webcam` to capture webcam video.
+- Uses `@tensorflow-models/face-landmarks-detection` to estimate face landmarks in real time.
+- Draws facial mesh overlays on a canvas positioned over the webcam video.
+- Displays current FPS in the UI.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Project Structure
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+Root files:
+- `package.json` — project dependencies and scripts.
+- `package-lock.json` / `yarn.lock` — dependency lock files.
+- `README.md` — project documentation.
+- `.gitignore` — files excluded from Git.
 
-### `yarn test`
+Public folder:
+- `public/index.html` — base HTML page.
+- `public/manifest.json` — web app manifest.
+- `public/robots.txt` — crawler directives.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Source folder:
+- `src/App.js` — main React component and face detection logic.
+- `src/App.css` — component styles.
+- `src/index.js` — React entry point.
+- `src/index.css` — global app styles.
+- `src/utilities.js` — mesh triangulation and drawing utility data.
+- `src/serviceWorker.js` — optional PWA service worker support.
+- `src/setupTests.js` — test setup for React testing library.
+- `src/App.test.js` — sample component tests.
+- `src/logo.svg` — default React logo asset.
 
-### `yarn build`
+## Key Files and Responsibilities
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### `src/App.js`
+- Initializes the Face Landmarks Detection model.
+- Continuously captures webcam frames.
+- Runs `estimateFaces()` on each frame.
+- Draws the detected mesh using a `<canvas>` overlay.
+- Updates FPS display based on rendering intervals.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+### `src/utilities.js`
+- Contains the face mesh triangulation indices used for drawing face geometry.
+- Helps render landmark lines and mesh shapes on the canvas.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Dependencies
 
-### `yarn eject`
+- `react` / `react-dom` — UI framework.
+- `react-scripts` — Create React App tooling.
+- `react-webcam` — webcam video component.
+- `@tensorflow/tfjs` — TensorFlow.js runtime.
+- `@tensorflow-models/face-landmarks-detection` — face landmark detection model.
+- `webpack`, `webpack-cli` — build tools (included by dependency tree).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Getting Started
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Install dependencies
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm install
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+or, if you prefer Yarn:
 
-## Learn More
+```bash
+yarn install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Run development server
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+Open `http://localhost:3000` in your browser to view the app.
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+## Build for production
 
-### Analyzing the Bundle Size
+```bash
+npm run build
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+This creates an optimized production build in the `build/` folder.
 
-### Making a Progressive Web App
+## Notes
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+- The app requires webcam access in the browser.
+- It runs best in modern browsers with WebGL support.
+- If using Chrome, allow camera permission when prompted.
+- The FPS counter is approximate and updates on each detection cycle.
 
-### Advanced Configuration
+## Contact
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+For questions or improvements, inspect `src/App.js` and `src/utilities.js` to extend detection behavior or fine-tune rendering.
